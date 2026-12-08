@@ -23,7 +23,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">geopm<span id="projectnumber">&#160;3.2.1.dev540+ge03b4d178</span>
+   <div id="projectname">geopm<span id="projectnumber">&#160;3.2.1.dev541+g484d98fc0</span>
    </div>
    <div id="projectbrief">GEOPM - Global Extensible Open Power Manager</div>
   </td>
@@ -190,7 +190,7 @@ $(function() {
 <div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    {</div>
 <div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>        <span class="comment">// If the requested new capacity is less than the size.</span></div>
 <div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>        <span class="keywordflow">if</span> (size &lt; m_count &amp;&amp; m_max_size &gt; 0) {</div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>            <span class="keywordtype">int</span> size_diff = m_count - <a class="code hl_function" href="classgeopm_1_1_circular_buffer.html#a88e303bc5af4aa3d7b99fd7e977cf3c9">size</a>;</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>            <span class="keyword">const</span> <span class="keywordtype">int</span> size_diff = m_count - <a class="code hl_function" href="classgeopm_1_1_circular_buffer.html#a88e303bc5af4aa3d7b99fd7e977cf3c9">size</a>;</div>
 <div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>            std::vector&lt;type&gt; temp;</div>
 <div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>            <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> idx = size_diff; idx &lt; m_count; ++idx) {</div>
 <div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>                temp.push_back(<a class="code hl_function" href="classgeopm_1_1_circular_buffer.html#ac36bc731a8b84d4286f448d17e3a5eb1">value</a>(idx));</div>
@@ -274,11 +274,11 @@ $(function() {
 <div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>            <span class="keywordflow">throw</span> <a class="code hl_class" href="classgeopm_1_1_exception.html">Exception</a>(<span class="stringliteral">&quot;CircularBuffer::make_vector(): end index is smaller than start index&quot;</span>, <a class="code hl_enumvalue" href="geopm__error_8h.html#afe64f877b42ac53b68d86c1372ec8991a3ee98896f8a937409312a88b96977e1b">GEOPM_ERROR_INVALID</a>, __FILE__, __LINE__);</div>
 <div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>        }</div>
 <div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span> </div>
-<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>        <span class="keywordtype">int</span> slice_length = idx_end - idx_start;</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>        <span class="keyword">const</span> <span class="keywordtype">int</span> slice_length = idx_end - idx_start;</div>
 <div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>        std::vector&lt;type&gt; result(slice_length);</div>
 <div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span> </div>
-<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> start=(m_head + idx_start) % <a class="code hl_function" href="classgeopm_1_1_circular_buffer.html#a7c04c9a6b5eecf40f4651cb0d95e6ffc">capacity</a>();</div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> end=(((m_head + idx_end) - 1) % <a class="code hl_function" href="classgeopm_1_1_circular_buffer.html#a7c04c9a6b5eecf40f4651cb0d95e6ffc">capacity</a>()) + 1;</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>        <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> start=(m_head + idx_start) % <a class="code hl_function" href="classgeopm_1_1_circular_buffer.html#a7c04c9a6b5eecf40f4651cb0d95e6ffc">capacity</a>();</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>        <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> end=(((m_head + idx_end) - 1) % <a class="code hl_function" href="classgeopm_1_1_circular_buffer.html#a7c04c9a6b5eecf40f4651cb0d95e6ffc">capacity</a>()) + 1;</div>
 <div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span> </div>
 <div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>        <span class="keywordflow">if</span>(end &gt; start) {</div>
 <div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>            std::copy(m_buffer.begin() + start, m_buffer.begin() + end, result.begin());</div>
